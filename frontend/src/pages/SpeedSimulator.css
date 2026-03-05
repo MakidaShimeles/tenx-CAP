@@ -1,0 +1,229 @@
+.sim-page {
+  padding: 32px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 960px;
+}
+
+/* ─── Race ────────────────────────────────── */
+.sim-race { padding: 32px; }
+.sim-race-header { margin-bottom: 28px; }
+.sim-race-sub { font-size: var(--text-sm); color: var(--text-secondary); margin-top: 4px; }
+
+.sim-lanes {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 20px;
+  align-items: start;
+  margin-bottom: 28px;
+}
+
+.sim-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  color: var(--text-tertiary);
+  padding-top: 48px;
+}
+
+.sim-lane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lane-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  flex-wrap: wrap;
+}
+
+.lane-time-display {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--gray-400);
+}
+.lane-time-display.tenx-time { color: var(--color-primary); }
+
+.lane-track {
+  position: relative;
+  height: 12px;
+  background: var(--gray-100);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.lane-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.1s linear;
+}
+
+.legacy-fill {
+  background: linear-gradient(90deg, var(--gray-300), var(--gray-400));
+}
+
+.tenx-fill {
+  background: linear-gradient(90deg, var(--color-primary), var(--red-300));
+  transition: width 0.3s ease;
+}
+.tenx-fill.tenx-complete {
+  background: linear-gradient(90deg, var(--color-success), #34D399);
+  animation: pulse-green 1.5s ease infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+.lane-cursor {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 20px;
+  background: var(--gray-600);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  transition: left 0.1s linear;
+}
+
+.tenx-pulse-dot {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-success);
+  animation: pulse-red 1s ease infinite;
+}
+
+.lane-stats {
+  display: flex;
+  gap: 16px;
+}
+.lane-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+.lane-stat-val {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.lane-stat-val.red { color: var(--color-primary); }
+.lane-stat-val.green { color: var(--color-success); }
+
+/* ─── Controls ──────────────────────────── */
+.sim-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sim-result-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #D1FAE5;
+  border: 1px solid #A7F3D0;
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+  font-size: var(--text-sm);
+  color: #065F46;
+  flex: 1;
+}
+
+/* ─── Impact grid ───────────────────────── */
+.sim-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.sim-impact-card {
+  text-align: center;
+  padding: 28px 20px;
+}
+.sim-impact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+.sim-impact-val {
+  font-size: var(--text-3xl);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.sim-impact-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* ─── Charts ─────────────────────────────── */
+.sim-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ─── How it works ──────────────────────── */
+.sim-how { padding: 32px; }
+.sim-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sim-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.sim-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sim-step-title { font-size: var(--text-sm); font-weight: 600; margin-bottom: 2px; }
+.sim-step-desc  { font-size: var(--text-sm); color: var(--text-secondary); }
+
+/* ─── CTA ─────────────────────────────────── */
+.sim-cta { padding-bottom: 16px; }
+
+/* ─── Responsive ─────────────────────────── */
+@media (max-width: 768px) {
+  .sim-page { padding: 24px; }
+  .sim-lanes { grid-template-columns: 1fr; }
+  .sim-vs { padding: 8px 0; }
+  .sim-impact-grid { grid-template-columns: 1fr; }
+  .sim-charts { grid-template-columns: 1fr; }
+}
